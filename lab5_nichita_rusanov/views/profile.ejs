@@ -1,0 +1,20 @@
+<%- include('partials/header', { title: title }) %>
+
+<div class="page-heading">
+    <div>
+        <h1>Профиль пользователя</h1>
+        <p class="subtitle">Данные текущей учётной записи</p>
+    </div>
+</div>
+
+<article class="course-card profile-card">
+    <dl class="course-details">
+        <div><dt>Имя</dt><dd><%= user.name %></dd></div>
+        <div><dt>Email</dt><dd><%= user.email %></dd></div>
+        <div><dt>Роль</dt><dd><span class="role-badge"><%= user.role %></span></dd></div>
+        <div><dt>Дата регистрации</dt><dd><%= user.createdAt.toLocaleString('ru-RU') %></dd></div>
+        <div><dt>Последний вход</dt><dd><%= user.lastLogin ? user.lastLogin.toLocaleString('ru-RU') : 'Ещё не выполнялся' %></dd></div>
+    </dl>
+</article>
+
+<%- include('partials/footer') %>

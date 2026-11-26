@@ -1,0 +1,17 @@
+{
+  "name": "lab3_nichita_rusanov",
+  "version": "1.0.0",
+  "description": "Система управления учебными курсами на Express.js и EJS",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "keywords": [],
+  "author": "Nichita Rusanov",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0"
+  }
+}

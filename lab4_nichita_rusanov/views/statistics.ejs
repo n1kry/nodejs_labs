@@ -1,0 +1,60 @@
+<%- include('partials/header', { title: title }) %>
+
+<div class="page-heading">
+    <div>
+        <h1>Статистика</h1>
+        <p class="subtitle">Сводные данные из PostgreSQL</p>
+    </div>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card"><strong><%= totalTeachers %></strong><span>Преподавателей</span></div>
+    <div class="stat-card"><strong><%= totalCourses %></strong><span>Курсов</span></div>
+    <div class="stat-card stat-card-wide">
+        <span>Преподаватель с наибольшим количеством курсов</span>
+        <% if (mostActiveTeacher && Number(mostActiveTeacher.get('courseCount')) > 0) { %>
+            <a href="/teachers/<%= mostActiveTeacher.id %>"><%= mostActiveTeacher.name %></a>
+            <strong><%= mostActiveTeacher.get('courseCount') %> курсов</strong>
+        <% } else { %>
+            <strong>Нет данных</strong>
+        <% } %>
+    </div>
+</div>
+
+<div class="statistics-columns">
+    <section class="course-card">
+        <h2>Курсы по семестрам</h2>
+        <% if (coursesBySemester.length === 0) { %>
+            <p>Данные отсутствуют</p>
+        <% } else { %>
+            <table>
+                <thead><tr><th>Семестр</th><th>Количество курсов</th></tr></thead>
+                <tbody>
+                    <% coursesBySemester.forEach(item => { %>
+                        <tr><td><%= item.semester %></td><td><%= item.get('courseCount') %></td></tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        <% } %>
+    </section>
+    <section class="course-card">
+        <h2>Курсы по преподавателям</h2>
+        <% if (coursesByTeacher.length === 0) { %>
+            <p>Данные отсутствуют</p>
+        <% } else { %>
+            <table>
+                <thead><tr><th>Преподаватель</th><th>Количество курсов</th></tr></thead>
+                <tbody>
+                    <% coursesByTeacher.forEach(teacher => { %>
+                        <tr>
+                            <td><a href="/teachers/<%= teacher.id %>"><%= teacher.name %></a></td>
+                            <td><%= teacher.get('courseCount') %></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        <% } %>
+    </section>
+</div>
+
+<%- include('partials/footer') %>

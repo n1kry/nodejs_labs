@@ -1,0 +1,50 @@
+<%- include('../partials/header', { title: title }) %>
+
+<div class="page-heading">
+    <div>
+        <h1>Преподаватели</h1>
+        <p class="subtitle">Список преподавателей и количество их курсов</p>
+    </div>
+    <a class="button button-primary" href="/teachers/new">Добавить преподавателя</a>
+</div>
+
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>Имя</th>
+                <th>Email</th>
+                <th>Кафедра</th>
+                <th>Учёная степень</th>
+                <th>Курсы</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if (teachers.length === 0) { %>
+                <tr><td colspan="6" class="empty-message">Преподаватели не найдены</td></tr>
+            <% } else { %>
+                <% teachers.forEach(teacher => { %>
+                    <tr>
+                        <td><strong><%= teacher.name %></strong></td>
+                        <td><%= teacher.email %></td>
+                        <td><%= teacher.department %></td>
+                        <td><%= teacher.academicDegree %></td>
+                        <td><%= teacher.get('courseCount') %></td>
+                        <td>
+                            <div class="actions">
+                                <a class="button button-view" href="/teachers/<%= teacher.id %>">Просмотр</a>
+                                <a class="button button-edit" href="/teachers/<%= teacher.id %>/edit">Изменить</a>
+                                <form action="/teachers/<%= teacher.id %>/delete" method="POST" onsubmit="return confirm('Удалить этого преподавателя?')">
+                                    <button class="button button-delete" type="submit">Удалить</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                <% }) %>
+            <% } %>
+        </tbody>
+    </table>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,84 @@
+<%- include('../partials/header', { title: title }) %>
+
+<div class="page-heading">
+    <div>
+        <h1>Учебные курсы</h1>
+        <p class="subtitle">Курсы и преподаватели хранятся в PostgreSQL</p>
+    </div>
+    <a class="button button-primary" href="/courses/new">Добавить курс</a>
+</div>
+
+<section class="filters" aria-labelledby="filters-title">
+    <h2 id="filters-title">Поиск и фильтрация</h2>
+    <form action="/courses" method="GET" class="filter-form filter-form-extended">
+        <div class="form-group">
+            <label for="search">Название дисциплины</label>
+            <input type="search" id="search" name="search" value="<%= search %>" placeholder="Например, node">
+        </div>
+        <div class="form-group">
+            <label for="teacherId">Преподаватель</label>
+            <select id="teacherId" name="teacherId">
+                <option value="">Все преподаватели</option>
+                <% teachers.forEach(teacher => { %>
+                    <option value="<%= teacher.id %>" <%= teacherId === String(teacher.id) ? 'selected' : '' %>>
+                        <%= teacher.name %>
+                    </option>
+                <% }) %>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="semester">Семестр</label>
+            <select id="semester" name="semester">
+                <option value="">Все семестры</option>
+                <% for (let number = 1; number <= 8; number++) { %>
+                    <option value="<%= number %>" <%= semester === String(number) ? 'selected' : '' %>>
+                        <%= number %> семестр
+                    </option>
+                <% } %>
+            </select>
+        </div>
+        <div class="filter-actions">
+            <button class="button button-primary" type="submit">Применить</button>
+            <a class="button button-secondary" href="/courses">Сбросить</a>
+        </div>
+    </form>
+</section>
+
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>Название</th>
+                <th>Преподаватель</th>
+                <th>Кредиты</th>
+                <th>Семестр</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if (courses.length === 0) { %>
+                <tr><td colspan="5" class="empty-message">Курсы не найдены</td></tr>
+            <% } else { %>
+                <% courses.forEach(course => { %>
+                    <tr>
+                        <td><strong><%= course.title %></strong></td>
+                        <td><a href="/teachers/<%= course.Teacher.id %>"><%= course.Teacher.name %></a></td>
+                        <td><%= course.credits %></td>
+                        <td><%= course.semester %></td>
+                        <td>
+                            <div class="actions">
+                                <a class="button button-view" href="/courses/<%= course.id %>">Просмотр</a>
+                                <a class="button button-edit" href="/courses/<%= course.id %>/edit">Изменить</a>
+                                <form action="/courses/<%= course.id %>/delete" method="POST" onsubmit="return confirm('Вы действительно хотите удалить этот курс?')">
+                                    <button class="button button-delete" type="submit">Удалить</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                <% }) %>
+            <% } %>
+        </tbody>
+    </table>
+</div>
+
+<%- include('../partials/footer') %>

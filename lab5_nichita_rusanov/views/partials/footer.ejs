@@ -1,0 +1,17 @@
+    </main>
+    <aside id="notifications" class="notifications" aria-live="polite" hidden>
+        <div class="notifications-heading">
+            <h2>Уведомления</h2>
+            <button type="button" id="close-notifications" aria-label="Закрыть уведомления">×</button>
+        </div>
+        <div id="notifications-list"></div>
+    </aside>
+    <footer class="site-footer">
+        <div class="container">
+            <p>Nichita Rusanov · группа iafr2302 · <%= new Date().getFullYear() %></p>
+        </div>
+    </footer>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/notifications.js"></script>
+</body>
+</html>

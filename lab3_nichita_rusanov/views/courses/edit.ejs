@@ -1,0 +1,50 @@
+<%- include('../partials/header', { title: title }) %>
+
+<div class="page-heading">
+    <div>
+        <a class="back-link" href="/courses/<%= course.id %>">← Вернуться к описанию курса</a>
+        <h1>Редактирование курса</h1>
+    </div>
+</div>
+
+<% if (errors.length > 0) { %>
+    <div class="error-summary" role="alert">
+        <h2>Исправьте ошибки в форме:</h2>
+        <ul>
+            <% errors.forEach(error => { %>
+                <li><%= error %></li>
+            <% }) %>
+        </ul>
+    </div>
+<% } %>
+
+<form action="/courses/<%= course.id %>/edit" method="POST" class="course-form">
+    <div class="form-group">
+        <label for="title">Название дисциплины</label>
+        <input type="text" id="title" name="title" value="<%= course.title %>" required>
+    </div>
+    <div class="form-group">
+        <label for="teacher">Преподаватель</label>
+        <input type="text" id="teacher" name="teacher" value="<%= course.teacher %>" required>
+    </div>
+    <div class="form-row">
+        <div class="form-group">
+            <label for="credits">Количество кредитов</label>
+            <input type="number" id="credits" name="credits" value="<%= course.credits %>" min="1" step="any" required>
+        </div>
+        <div class="form-group">
+            <label for="semester">Семестр</label>
+            <input type="number" id="semester" name="semester" value="<%= course.semester %>" min="1" max="8" step="1" required>
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="description">Описание</label>
+        <textarea id="description" name="description" rows="6" required><%= course.description %></textarea>
+    </div>
+    <div class="form-actions">
+        <button class="button button-primary" type="submit">Сохранить изменения</button>
+        <a class="button button-secondary" href="/courses/<%= course.id %>">Отмена</a>
+    </div>
+</form>
+
+<%- include('../partials/footer') %>

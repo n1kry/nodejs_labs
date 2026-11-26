@@ -1,0 +1,10 @@
+<%- include('partials/header', { title: title }) %>
+
+<section class="error-page">
+    <p class="error-code"><%= status %></p>
+    <h1><%= message %></h1>
+    <p>Запрос не был выполнен. Проверьте данные или повторите попытку позже.</p>
+    <a class="button button-primary" href="/courses">Перейти к списку курсов</a>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,47 @@
+<%- include('../partials/header', { title: title }) %>
+
+<div class="page-heading">
+    <div>
+        <a class="back-link" href="/teachers">← Вернуться к списку преподавателей</a>
+        <h1><%= teacher.name %></h1>
+    </div>
+</div>
+
+<% if (error) { %>
+    <div class="error-summary" role="alert"><%= error %></div>
+<% } %>
+
+<article class="course-card">
+    <dl class="course-details">
+        <div><dt>Email</dt><dd><%= teacher.email %></dd></div>
+        <div><dt>Кафедра</dt><dd><%= teacher.department %></dd></div>
+        <div><dt>Учёная степень</dt><dd><%= teacher.academicDegree %></dd></div>
+        <div><dt>Количество курсов</dt><dd><%= teacher.Courses.length %></dd></div>
+    </dl>
+    <% if (currentUser && currentUser.role === 'admin') { %>
+        <div class="actions course-actions">
+            <a class="button button-edit" href="/teachers/<%= teacher.id %>/edit">Редактировать</a>
+            <form action="/teachers/<%= teacher.id %>/delete" method="POST" onsubmit="return confirm('Удалить этого преподавателя?')">
+                <button class="button button-delete" type="submit">Удалить</button>
+            </form>
+        </div>
+    <% } %>
+</article>
+
+<section class="related-section">
+    <h2>Курсы преподавателя</h2>
+    <% if (teacher.Courses.length === 0) { %>
+        <p class="empty-message">У преподавателя пока нет курсов</p>
+    <% } else { %>
+        <div class="card-list">
+            <% teacher.Courses.forEach(course => { %>
+                <a class="related-card" href="/courses/<%= course.id %>">
+                    <strong><%= course.title %></strong>
+                    <span><%= course.credits %> кредитов, <%= course.semester %> семестр</span>
+                </a>
+            <% }) %>
+        </div>
+    <% } %>
+</section>
+
+<%- include('../partials/footer') %>

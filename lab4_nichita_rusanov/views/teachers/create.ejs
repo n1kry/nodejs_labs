@@ -1,0 +1,40 @@
+<%- include('../partials/header', { title: title }) %>
+
+<div class="page-heading">
+    <div>
+        <a class="back-link" href="/teachers">← Вернуться к списку преподавателей</a>
+        <h1>Добавление преподавателя</h1>
+    </div>
+</div>
+
+<% if (errors.length > 0) { %>
+    <div class="error-summary" role="alert">
+        <h2>Исправьте ошибки в форме:</h2>
+        <ul><% errors.forEach(error => { %><li><%= error %></li><% }) %></ul>
+    </div>
+<% } %>
+
+<form action="/teachers" method="POST" class="course-form">
+    <div class="form-group">
+        <label for="name">Имя</label>
+        <input type="text" id="name" name="name" value="<%= teacher.name %>" required>
+    </div>
+    <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" value="<%= teacher.email %>" required>
+    </div>
+    <div class="form-group">
+        <label for="department">Кафедра</label>
+        <input type="text" id="department" name="department" value="<%= teacher.department %>" required>
+    </div>
+    <div class="form-group">
+        <label for="academicDegree">Учёная степень</label>
+        <input type="text" id="academicDegree" name="academicDegree" value="<%= teacher.academicDegree %>" required>
+    </div>
+    <div class="form-actions">
+        <button class="button button-primary" type="submit">Добавить преподавателя</button>
+        <a class="button button-secondary" href="/teachers">Отмена</a>
+    </div>
+</form>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,11 @@
+<%- include('partials/header', { title: title }) %>
+
+<section class="error-page">
+    <p class="error-code">404</p>
+    <h1>Страница не найдена</h1>
+    <p>Запрошенный маршрут или учебный курс не существует.</p>
+    <p class="requested-url">Запрошенный URL: <code><%= requestedUrl %></code></p>
+    <a class="button button-primary" href="/courses">Перейти к списку курсов</a>
+</section>
+
+<%- include('partials/footer') %>
